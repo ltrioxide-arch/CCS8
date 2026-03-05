@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In / Sign Up | Ace Prosthetics Hub</title>
+  <meta name="description" content="Sign in or create an account to access community features.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="navbar" role="banner">
+    <div class="navbar-inner">
+      <div class="nav-left">
+        <a href="index.html" class="navbar-brand">Ace Prosthetics Hub</a>
+      </div>
+      
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">&#9776;</button>
+      
+      <nav id="nav-menu" role="navigation" aria-label="Main">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="prosthetics-directory.html" class="nav-link">Prosthetics</a></li>
+          <li class="nav-item"><a href="forum.html" class="nav-link">Community Forum</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+          <li class="nav-item"><a href="support.html" class="nav-link">Support</a></li>
+        </ul>
+        
+        <div class="nav-right">
+          <div class="nav-item" id="nav-signup">
+            <a href="auth.html?mode=register" class="nav-link btn btn-primary active">Sign Up</a>
+          </div>
+          <div class="nav-item nav-item-logout" style="display: none;">
+            <span id="nav-user" class="nav-link" style="pointer-events: none;"></span>
+            <button type="button" id="nav-logout" class="btn btn-secondary">Logout</button>
+          </div>
+          <div class="nav-item nav-admin-dropdown" style="display: none;">
+            <button type="button" id="admin-menu-btn" class="nav-link btn btn-secondary" aria-expanded="false" aria-haspopup="true">Admin</button>
+            <div class="admin-dropdown-menu" role="menu">
+              <a href="admin-tutorials.html" class="admin-dropdown-item" role="menuitem">Tutorials</a>
+              <a href="admin-prosthetics.html" class="admin-dropdown-item" role="menuitem">Prosthetics</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <div class="breadcrumb-inner">
+      <ol class="breadcrumb-list" id="breadcrumb-list"></ol>
+    </div>
+  </nav>
+
+  <main id="main-content" class="main-content" role="main">
+    <h1 class="page-title" id="auth-title">Login</h1>
+    <div class="card" style="max-width: 480px; margin: 0 auto;">
+      <p id="auth-subtitle" class="form-helper" style="margin-top:0;">Use your email and password, or continue with Google.</p>
+
+      <div id="auth-message" class="alert" role="alert" style="display: none;" data-auth-message></div>
+
+      <form id="auth-form" method="post" action="#" novalidate>
+        <div class="form-group" id="auth-fullname-wrap" style="display:none;">
+          <label for="auth-fullname" class="form-label">Full Name <span class="required-asterisk" aria-hidden="true">*</span></label>
+          <input type="text" id="auth-fullname" name="full_name" class="form-control" autocomplete="name" placeholder="Your name">
+        </div>
+
+        <div class="form-group">
+          <label for="auth-email" class="form-label">Email <span class="required-asterisk" aria-hidden="true">*</span></label>
+          <input type="email" id="auth-email" name="email" class="form-control" required autocomplete="email" placeholder="your@email.com">
+        </div>
+
+        <div class="form-group password-group">
+          <label for="auth-password" class="form-label">Password <span class="required-asterisk" aria-hidden="true">*</span></label>
+          <div class="password-wrapper">
+            <input type="password" id="auth-password" name="password" class="form-control" required autocomplete="current-password" placeholder="••••••••">
+            <button type="button" class="toggle-password" aria-label="Show password">
+              <!-- eye icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M16 8s-3-5.333-8-5.333S0 8 0 8s3 5.333 8 5.333S16 8 16 8z"/>
+                <circle cx="8" cy="8" r="2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group password-group" id="auth-confirm-wrap" style="display:none;">
+          <label for="auth-confirm" class="form-label">Confirm Password <span class="required-asterisk" aria-hidden="true">*</span></label>
+          <div class="password-wrapper">
+            <input type="password" id="auth-confirm" name="confirm_password" class="form-control" autocomplete="new-password" placeholder="••••••••">
+            <button type="button" class="toggle-password" aria-label="Show password">
+              <!-- eye icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M16 8s-3-5.333-8-5.333S0 8 0 8s3 5.333 8 5.333S16 8 16 8z"/>
+                <circle cx="8" cy="8" r="2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="auth-submit" class="btn btn-primary" style="width: 100%;">Login</button>
+      </form>
+
+      <div class="text-center mt-2" aria-hidden="true">— or —</div>
+
+      <button type="button" id="google-oauth" class="btn btn-secondary mt-2" style="width: 100%;">Continue with Google</button>
+
+      <p class="mt-2" id="auth-toggle-wrap">
+        <span id="auth-toggle-text">Don't have an account?</span>
+        <button type="button" id="auth-toggle" class="nav-link" style="padding:0; min-height:auto; display:inline; background:none; border:none; color:var(--primary); text-decoration:underline; cursor:pointer;">
+          Sign up
+        </button>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer" aria-label="Footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-list">
+          <li><a href="tutorials.html">Tutorials</a></li>
+          <li><a href="prosthetics-directory.html">Prosthetics</a></li>
+        </ul>
+      </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Help Center</h3>
+        <ul class="footer-list">
+          <li><a href="support.html">FAQ</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="forum.html">Community Forum</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Company</h3>
+        <ul class="footer-list">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="sitemap.html">Site Map</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Ace Prosthetics Hub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Error Modal -->
+  <div id="error-modal" class="modal" style="display: none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button type="button" id="error-modal-close" class="modal-close" aria-label="Close modal">×</button>
+      <h2 id="error-modal-title" style="margin-top: 0;">Error</h2>
+      <p id="error-modal-message" style="margin-bottom: 1rem;"></p>
+      <button type="button" id="error-modal-ok" class="btn btn-primary" style="width: 100%;">OK</button>
+    </div>
+  </div>
+
+  <!-- Login Success Modal -->
+  <div id="login-success-modal" class="modal" style="display: none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button type="button" id="login-success-modal-close" class="modal-close" aria-label="Close modal">×</button>
+      <h2 id="login-success-modal-title" style="margin-top: 0;">Login Successful</h2>
+      <p id="login-success-modal-message" style="margin-bottom: 1rem;"></p>
+      <button type="button" id="login-success-modal-ok" class="btn btn-primary" style="width: 100%;">Continue</button>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="success-modal" class="modal" style="display: none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Close modal">×</button>
+      <h2 id="modal-title" style="margin-top: 0;">Registration Successful</h2>
+      <p id="modal-message" style="margin-bottom: 0;"></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-init.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    if (window.PAH && window.PAH.trackAndSetBreadcrumb) {
+      window.PAH.trackAndSetBreadcrumb('Auth');
+    }
+  </script>
+</body>
+</html>
+

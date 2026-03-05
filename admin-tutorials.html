@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Tutorial Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-container {
+            max-width: 700px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #0052a3;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .error {
+            color: #d32f2f;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #ffebee;
+            border-radius: 4px;
+        }
+        .success {
+            color: #388e3c;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #e8f5e9;
+            border-radius: 4px;
+        }
+        .loading {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <h1>Add New Tutorial</h1>
+        
+        <form id="tutorialForm">
+            <div class="form-group">
+                <label for="title">Tutorial Title *</label>
+                <input type="text" id="title" name="title" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="youtubeId">YouTube Video ID *</label>
+                <input type="text" id="youtubeId" name="youtubeId" required placeholder="e.g., dQw4w9WgXcQ">
+                <small style="color: #666; display: block; margin-top: 0.25rem;">The video ID from the YouTube URL (after v=)</small>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="videoCategory">Category *</label>
+                    <select id="videoCategory" name="videoCategory" required>
+                        <option value="">-- Select Category --</option>
+                        <option value="gettingstarted">Getting Started</option>
+                        <option value="care-maintenance">Care & Maintenance</option>
+                        <option value="activity">Activity & Daily Life</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="level">Level *</label>
+                    <select id="level" name="level" required>
+                        <option value="">-- Select Level --</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="transcript">Transcript</label>
+                <textarea id="transcript" name="transcript" placeholder="Full transcript of the video..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="duration">Duration (e.g., "8 min")</label>
+                <input type="text" id="duration" name="duration" placeholder="8 min">
+            </div>
+
+            <div class="form-group">
+                <label for="tags">Tags (comma-separated)</label>
+                <input type="text" id="tags" name="tags" placeholder="prosthetics, care, beginner">
+                <small style="color: #666; display: block; margin-top: 0.25rem;">Separate multiple tags with commas</small>
+            </div>
+
+            <button type="submit">Add Tutorial</button>
+        </form>
+
+        <div id="message"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase-init.js"></script>
+    <script>
+        const form = document.getElementById('tutorialForm');
+        const messageDiv = document.getElementById('message');
+
+        // Wait for Supabase to be ready
+        async function initializeUI() {
+            if (!window.sb) {
+                setTimeout(initializeUI, 100);
+                return;
+            }
+            // Supabase is ready, form can be submitted
+        }
+
+        // Handle form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const supabase = window.sb;
+
+            const title = document.getElementById('title').value?.trim();
+            const description = document.getElementById('description').value?.trim() || null;
+            const youtubeId = document.getElementById('youtubeId').value?.trim();
+            const videoCategory = document.getElementById('videoCategory').value;
+            const level = document.getElementById('level').value;
+            const transcript = document.getElementById('transcript').value?.trim() || null;
+            const duration = document.getElementById('duration').value?.trim() || null;
+            const tagsInput = document.getElementById('tags').value?.trim();
+            
+            // Parse tags into array
+            const tags = tagsInput ? tagsInput.split(',').map(tag => tag.trim()).filter(tag => tag) : [];
+
+            // Validate required fields
+            if (!title || !youtubeId || !videoCategory || !level) {
+                showMessage('Please fill in all required fields', 'error');
+                return;
+            }
+
+            // Validate YouTube ID format (should be 11 characters)
+            if (youtubeId.length !== 11) {
+                showMessage('YouTube ID should be 11 characters long', 'error');
+                return;
+            }
+
+            try {
+                const { data, error } = await supabase
+                    .from('tutorials')
+                    .insert([
+                        {
+                            title,
+                            description,
+                            youtube_id: youtubeId,
+                            video_category: videoCategory,
+                            level,
+                            transcript,
+                            duration,
+                            tags: tags.length > 0 ? tags : null
+                        }
+                    ])
+                    .select();
+
+                if (error) throw error;
+
+                showMessage('Tutorial added successfully!', 'success');
+                form.reset();
+
+            } catch (error) {
+                console.error('Error inserting tutorial:', error);
+                showMessage('Error adding tutorial: ' + error.message, 'error');
+            }
+        });
+
+        // Show/hide messages
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = type;
+            setTimeout(() => {
+                if (messageDiv.className === type) {
+                    messageDiv.textContent = '';
+                    messageDiv.className = '';
+                }
+            }, 5000);
+        }
+
+        // Initialize on page load
+        initializeUI();
+    </script>
+</body>
+</html>

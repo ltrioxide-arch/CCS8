@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Site map for Ace Prosthetics Hub - a complete directory of all pages and resources available on our website.">
+  <title>Site Map | Ace Prosthetics Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="navbar" role="banner">
+    <div class="navbar-inner">
+      <div class="nav-left">
+        <a href="index.html" class="navbar-brand">Ace Prosthetics Hub</a>
+      </div>
+      
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">&#9776;</button>
+      
+      <nav id="nav-menu" role="navigation" aria-label="Main">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="prosthetics-directory.html" class="nav-link">Prosthetics</a></li>
+          <li class="nav-item"><a href="forum.html" class="nav-link">Community Forum</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+          <li class="nav-item"><a href="support.html" class="nav-link">Support</a></li>
+        </ul>
+        
+        <div class="nav-right">
+          <div class="nav-item" id="nav-signup">
+            <a href="auth.html?mode=register" class="nav-link btn btn-primary">Sign In</a>
+          </div>
+          <div class="nav-item nav-item-logout" style="display: none;">
+            <span id="nav-user" class="nav-link" style="pointer-events: none;"></span>
+            <button type="button" id="nav-logout" class="btn btn-secondary">Logout</button>
+          </div>
+          <div class="nav-item nav-admin-dropdown" style="display: none;">
+            <button type="button" id="admin-menu-btn" class="nav-link btn btn-secondary" aria-expanded="false" aria-haspopup="true">Admin</button>
+            <div class="admin-dropdown-menu" role="menu">
+              <a href="admin-tutorials.html" class="admin-dropdown-item" role="menuitem">Tutorials</a>
+              <a href="admin-prosthetics.html" class="admin-dropdown-item" role="menuitem">Prosthetics</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <div class="breadcrumb-inner">
+      <ol class="breadcrumb-list" id="breadcrumb-list"></ol>
+    </div>
+  </nav>
+
+  <main id="main-content" class="main-content" role="main">
+    <h1 class="page-title">Site Map</h1>
+    <p class="page-intro">A complete directory of all pages and resources available on the Ace Prosthetics Hub.</p>
+
+    <section class="card">
+      <h2>Main Pages</h2>
+      <ul>
+        <li><a href="index.html">Home</a> — Welcome page with featured sections and quick access to main resources</li>
+        <li><a href="prosthetics-directory.html">Prosthetics Directory</a> — Comprehensive directory of prosthetic devices with filtering and detailed information</li>
+        <li><a href="tutorials.html">Tutorials</a> — Video tutorials on prosthetics use, care, and maintenance</li>
+        <li><a href="beginner-guide.html">Support and Beginner Guide</a> — Comprehensive introduction to prosthetics for new users</li>
+        <li><a href="forum.html">Community Forum</a> — Discussion board for users to share experiences and ask questions</li>
+        <li><a href="about.html">About Us</a> — Learn more about our mission and values</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Account & Authentication</h2>
+      <ul>
+        <li><a href="auth.html?mode=register">Sign Up</a> — Create a new account to access the community forum</li>
+        <li><a href="auth.html?mode=login">Log In</a> — Sign in to your existing account</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Support & Information</h2>
+      <ul>
+        <li><a href="support.html">Support / FAQ</a> — Answers to frequently asked questions about the website</li>
+        <li><a href="contact.html">Contact Us</a> — Get in touch with the site administrator</li>
+        <li><a href="about.html">About Us</a> — Learn about our mission, values, and commitment to accessibility</li>
+        <li><a href="sitemap.html">Site Map</a> — This page, a directory of all website content</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Using This Site</h2>
+      <p><strong>Navigation:</strong> Use the menu bar at the top of every page to access main sections. The "Tutorials" menu includes a dropdown for category filters.</p>
+      <p><strong>On Mobile:</strong> Tap the menu icon (☰) in the top-right corner to open the navigation menu.</p>
+      <p><strong>Keyboard:</strong> Use the Tab key to navigate through links and buttons. Press Enter or Space to activate them.</p>
+      <p><strong>Search:</strong> Use your browser's find function (Ctrl+F or Cmd+F) to search for content on the current page.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" aria-label="Footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-list">
+          <li><a href="tutorials.html">Tutorials</a></li>
+          <li><a href="prosthetics-directory.html">Prosthetics</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Help Center</h3>
+        <ul class="footer-list">
+          <li><a href="support.html#faq">FAQ</a></li>
+          <li><a href="support.html#contact">Contact Us</a></li>
+          <li><a href="forum.html">Community Forum</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Company</h3>
+        <ul class="footer-list">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="sitemap.html">Site Map</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Ace Prosthetics Hub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-init.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    if (window.PAH && window.PAH.trackAndSetBreadcrumb) {
+      window.PAH.trackAndSetBreadcrumb('Site Map');
+    }
+  </script>
+</body>
+</html>
